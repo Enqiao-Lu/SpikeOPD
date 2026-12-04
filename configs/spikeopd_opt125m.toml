@@ -1,0 +1,43 @@
+[model]
+vocab_size = 50272
+hidden_size = 768
+intermediate_size = 3072
+num_attention_heads = 12
+num_hidden_layers = 12
+max_position_embeddings = 2048
+pad_token_id = 1
+bos_token_id = 2
+eos_token_id = 2
+num_steps = 4
+spike_threshold = 0.7
+membrane_decay = 0.9
+surrogate_alpha = 2.0
+readout_scale = 1.0
+teacher_model_id = "facebook/opt-125m"
+
+[training]
+teacher_model = "facebook/opt-125m"
+output_dir = "output/spikeopd-opt125m"
+learning_rate = 1.5e-6
+batch_size = 16
+max_steps = 500
+time_steps = 4
+num_workers = 0
+checkpoint_interval = 100
+precision = "bf16"
+
+[data]
+dataset_name = "HuggingFaceFW/fineweb"
+dataset_config = "sample-10BT"
+split = "train"
+
+[spikeopd]
+prompt_length = 480
+rollout_length = 32
+rollout_temperature = 1.0
+sample_rollout = true
+reference_weight = 0.75
+spike_weight = 0.30
+spike_reference_rho = 1.0
+spike_rate_min = 0.01
+spike_rate_max = 0.58

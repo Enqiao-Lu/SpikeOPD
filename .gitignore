@@ -1,0 +1,33 @@
+# Python caches and build output
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Local environments and worktrees
+.venv/
+.worktrees/
+.superpowers/
+
+# Generated experiment data and artifacts
+bispikclm/cache/
+/data/
+/models/
+logs/
+output/
+wandb/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+pytorch_model.bin
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
