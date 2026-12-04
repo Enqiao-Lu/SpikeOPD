@@ -33,13 +33,9 @@ python -m bispikclm.train.train_spikeopd \
 
 Each of the 500 updates draws a batch of 480-token FineWeb prompts. The active student samples 32 tokens per prompt at temperature 1.0. The student uses four simulation steps. The training objective is
 
-$$
-\mathcal{L} = \mathrm{KL}(p_T \,\|\, q_\theta)
-+ 0.75\,\mathrm{KL}(q_\theta \,\|\, q_{\mathrm{ref}})
-+ 0.30\,\mathcal{L}_{\mathrm{spk}}.
-$$
+![Training loss = KL(teacher ∥ student) + 0.75 KL(student ∥ reference) + 0.30 × spike regularization.](assets/training-objective.svg)
 
-The KL terms are averaged over the positions that predict the sampled tokens. For decoder layers **3, 6, 9, and 12**, the spike term penalizes firing rates outside the target interval and squared deviations from the reference rate ($\rho=1$).
+The KL terms are averaged over the positions that predict the sampled tokens. For decoder layers **3, 6, 9, and 12**, the spike term penalizes firing rates outside the target interval and squared deviations from the reference rate (ρ = 1).
 
 The [training configurations](configs/) cover 125M, 350M, and 1.3B models. Use the same scale for both stages. The [model](bispikclm/models/), [SpAD loss](bispikclm/distill/spad.py), and [SpikeOPD loss](bispikclm/distill/spikeopd.py) contain the core implementation.
 
