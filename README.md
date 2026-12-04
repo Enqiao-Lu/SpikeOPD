@@ -4,7 +4,7 @@
 
 🎉 **Accepted by AAAI 2027!** 🎉
 
-![Figure 4 from the paper. The SpikeOPD update combines teacher-guided policy correction, matched-prefix policy anchoring, and layerwise spike regularization.](assets/spikeopd-overview.png)
+![Figure 5 from the paper. The SpikeOPD update combines teacher-guided policy correction, matched-prefix policy anchoring, and layerwise spike regularization.](assets/spikeopd-fig5.png)
 
 SpikeOPD adapts a spiking language model to prefixes it generates itself. On each update, a frozen OPT teacher supplies a target distribution over the full vocabulary. A frozen copy of the offline student anchors the active student's policy and firing rates on the same prefixes. Only the active student is updated.
 
